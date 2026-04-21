@@ -1,8 +1,8 @@
-#include <vector>
+#include "myvector.hpp"
 #include <iostream>
 
 int main() {
-    std::vector<int> vec;
+    vector<int> vec;
     int t = 0;
 
     while (true) {
@@ -26,12 +26,13 @@ int main() {
         }
 
         case 2:
-            if (!vec.empty()) {
+            if (vec.size()>0) {
                 vec.pop_back();
                 std::cout << "Last element removed\n";
             } else {
                 std::cout << "Vector is already empty\n";
             }
+            
             break;
 
         case 3:
@@ -45,8 +46,8 @@ int main() {
 
         case 5:
             std::cout << "Vector elements: ";
-            for (int x : vec) {
-                std::cout << x << " ";
+            for (int i=0; i<vec.size();i++) {
+                std::cout << vec[i] << " ";
             }
             std::cout << "\n";
             break;
